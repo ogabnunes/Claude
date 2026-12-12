@@ -56,6 +56,9 @@ h1{font-size:20px;margin:0;font-weight:800}
 .split .you{border-color:var(--acc)}
 .split b{display:block;font-size:17px}
 .cue{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--acc)}
+.songs{background:var(--bg);border-radius:14px;padding:12px 14px;margin-bottom:4px}
+.songs h3{margin:0 0 6px;font-size:14px;color:var(--acc);font-weight:800}
+.songs ol{margin:0;padding-left:26px;font-size:22px;font-weight:800;line-height:1.5}
 .say{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.5}
 .say p{margin:0 0 10px}.say p:last-child{margin:0}
 .say sup{color:var(--sup);font-weight:800;margin-right:4px}
@@ -114,19 +117,20 @@ h2{font-size:24px;margin:26px 0 6px}
 {
 const S={
 welcome:`
-<div class="step"><h3>1 · Boas-vindas (fale com calma)</h3><div class="say">
-<p>Boa tarde, igreja! Que alegria ter cada um de vocês aqui. Sejam todos muito bem-vindos à nossa vigília.</p>
+<div class="songs"><h3>Abertura · 3 hinos</h3><ol><li>Santo Espírito</li><li>Entrega</li><li>Renova-me</li></ol></div>
+<div class="step"><h3>1 · Chamada (antes do 1º hino)</h3><div class="say">
+<p>Boa tarde, igreja! Vamos nos colocar de pé e começar nossa vigília louvando juntos.</p>
+</div></div>
+<div class="step"><h3>2 · Louvor</h3><div class="say">
+<p><b>1º hino:</b> Santo Espírito</p>
+<p><b>Antes de “Entrega” (opcional):</b> Agora vamos entregar a Deus tudo o que somos e tudo o que temos.</p>
+<p><b>Antes de “Renova-me” (opcional):</b> Que este seja o nosso pedido hoje: Senhor, renova o meu coração.</p>
+</div></div>
+<div class="step"><h3>3 · Boas-vindas (depois dos 3 hinos)</h3><div class="say">
+<p>Que alegria ter cada um de vocês aqui. Sejam todos muito bem-vindos à nossa vigília.</p>
 <p>Hoje separamos este tempo para buscar a Deus de forma intensa: em oração, louvor, leitura da Palavra e comunhão.</p>
 <p>Nosso clamor é por <em>renovo espiritual</em> e <em>capacitação para a missão</em>, assim como os discípulos no Cenáculo, antes do Pentecostes.</p>
 <p>Convido você a deixar as preocupações de lado e entregar este momento ao Senhor.</p>
-</div></div>
-<div class="step"><h3>2 · Chamada para o louvor</h3><div class="say">
-<p>Vamos nos colocar de pé e começar louvando juntos. Cante com o coração, pedindo que o Espírito Santo esteja aqui conosco.</p>
-</div>
-<p class="tip">Nesta ordem: Santo Espírito → Entrega → Renova-me</p></div>
-<div class="step"><h3>3 · Entre os hinos (opcional)</h3><div class="say">
-<p><b>Antes de “Entrega”:</b> Agora vamos entregar a Deus tudo o que somos e tudo o que temos.</p>
-<p><b>Antes de “Renova-me”:</b> Que este seja o nosso pedido hoje: Senhor, renova o meu coração.</p>
 </div></div>
 <div class="step"><h3>4 · Oração de abertura</h3><div class="say">
 <p>Vamos orar.</p>
@@ -227,6 +231,7 @@ vpray:`
 </div></div>
 <div class="next">Antes: <b>17:55 Cintia</b> · Depois: <b>18:10 Louvor especial — Leonardo</b></div>`,
 cong:`
+<div class="songs"><h3>Louvor congregacional · 2 hinos</h3><ol><li>Falar com Deus</li><li>Vem, Espírito Santo</li></ol></div>
 <div class="step"><h3>1 · Chamada para o louvor</h3><div class="say">
 <p>Igreja, vamos nos colocar de pé e louvar juntos mais uma vez.</p>
 <p>Passamos esta tarde falando com Deus. Agora vamos cantar sobre isso: <em>Falar com Deus</em>.</p>
@@ -241,7 +246,7 @@ cong:`
 };
 const items=[
 {t:'16:30',ti:'Chegada da liderança'},
-{t:'17:00',ti:'Boas-vindas, louvor e oração',who:'Você + recepção e ministério de louvor',k:'welcome'},
+{t:'17:00',ti:'Louvor de abertura (3 hinos), boas-vindas e oração',who:'Você + recepção e ministério de louvor',k:'welcome'},
 {t:'17:15',ti:'Ofertório — Tudo vem de Ti',who:'Você / louvor',k:'offer'},
 {t:'17:20',ti:'Oração intercessora silenciosa',who:'Claudia e Daisy',nt:'Derramamento do Espírito Santo'},
 {t:'17:30',ti:'Devocional',who:'Irene'},
@@ -259,7 +264,7 @@ const items=[
 {t:'18:40',ti:'Testemunho',who:'Omar'},
 {t:'18:50',ti:'Sorteio / dinâmica'},
 {t:'19:00',ti:'Mensagem especial'},
-{t:'19:20',ti:'Louvor congregacional',who:'Você',k:'cong'},
+{t:'19:20',ti:'Louvor congregacional (2 hinos)',who:'Você',k:'cong'},
 {t:'19:25',ti:'Culto de pôr do sol'},
 {t:'19:30',ti:'Mensagem de encerramento',who:'Pr. Messias'},
 {t:'20:00',ti:'Confraternização'}
