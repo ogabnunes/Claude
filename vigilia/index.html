@@ -25,7 +25,7 @@ h1{font-size:20px;margin:0;font-weight:800}
 .now span{font-weight:600}
 .now .me span{color:var(--acc)}
 .seg{display:flex;gap:6px;margin-top:10px}
-.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--pan);border-radius:12px;font-size:15px;font-weight:600}
+.seg button{flex:1;padding:0 4px;min-height:44px;border:1px solid var(--line);background:var(--pan);border-radius:12px;font-size:15px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--acc);color:#1c1220;border-color:var(--acc)}
 .item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .item .t{flex:none;width:58px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--sup)}
@@ -35,6 +35,9 @@ h1{font-size:20px;margin:0;font-weight:800}
 .item.past{opacity:.45}
 .item.cur{background:var(--pan2);margin:0 -16px;padding:14px 16px;border-left:5px solid var(--sup)}
 .mine{background:var(--pan);border:2px solid var(--acc);border-radius:18px;margin:14px 0;overflow:hidden}
+.mine.vit{border-color:var(--sup)}
+.mine.vit .tag{background:var(--sup)}.mine.vit .mh .t,.mine.vit .ar{color:var(--sup)}
+.mine.vit .donebtn{border-color:var(--sup);color:var(--sup)}.mine.vit.done .donebtn{background:var(--sup);color:#1c1220}
 .mine.cur{box-shadow:0 0 0 4px rgba(255,138,92,.35)}
 .mine.done{opacity:.55}
 .mh{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;padding:16px;align-items:flex-start}
@@ -52,9 +55,6 @@ h1{font-size:20px;margin:0;font-weight:800}
 .split div{border-radius:12px;padding:10px 12px;font-size:15px;background:var(--pan2);border:2px solid var(--sup)}
 .split .you{border-color:var(--acc)}
 .split b{display:block;font-size:17px}
-.her{border:2px solid var(--sup);border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--pan2)}
-.her h3{margin:6px 0;font-size:17px;color:var(--ink);font-weight:800}
-.tag2{display:inline-block;background:var(--sup);color:#1c1220;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px}
 .cue{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--acc)}
 .say{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.5}
 .say p{margin:0 0 10px}.say p:last-child{margin:0}
@@ -84,10 +84,11 @@ h2{font-size:24px;margin:26px 0 6px}
   <div class="now">
     <div><b>Agora</b><span id="nNow">—</span></div>
     <div><b>Próximo</b><span id="nNext">—</span></div>
-    <div class="me"><b>Sua vez</b><span id="nMe">—</span></div>
+    <div class="me"><b id="meL">Sua vez</b><span id="nMe">—</span></div>
   </div>
   <div class="seg" role="group" aria-label="Visualização">
     <button id="vMine" aria-pressed="true">Minhas partes</button>
+    <button id="vVit" aria-pressed="false">Vitória</button>
     <button id="vAll" aria-pressed="false">Tudo</button>
     <button id="vHy" aria-pressed="false">Hinos</button>
   </div>
@@ -134,12 +135,8 @@ pray:`
 <div class="step"><h3>1 · Você abre (curto)</h3><div class="say">
 <p>Agora vamos viver um momento de oração intercessora. A Vitória vai ler para nós <em>Mateus 5, versos 43 a 48</em>.</p>
 </div></div>
-<div class="her"><span class="tag2">Parte da Vitória</span>
-<h3>2 · Leitura — Mateus 5:43–48 (~1 min)</h3>
-<ul class="m"><li>Subir junto com você às 17:35, já com a Bíblia aberta em Mateus 5:43.</li>
-<li>Ler os versos 43 a 48 devagar e com voz firme, perto do microfone.</li>
-<li>Tema do texto: amar os inimigos, orar pelos que nos perseguem, ser “perfeitos como o Pai celestial é perfeito”.</li>
-<li>Ao terminar, devolver a palavra para você com um olhar ou um aceno.</li></ul>
+<div class="step"><h3>2 · Vitória lê Mateus 5:43–48 (~1 min)</h3>
+<p class="tip">Fique ao lado dela. Detalhes na aba <b>Vitória</b>.</p>
 <p class="cue">Seu sinal: quando ela terminar o verso 48, você entra com o convite.</p></div>
 <div class="step"><h3>3 · Você: convite</h3><div class="say">
 <p>A igreja deve funcionar do mesmo modo que nos momentos prévios ao Pentecostes.</p>
@@ -155,6 +152,21 @@ pray:`
 <p>• Para que haja um <em>reavivamento verdadeiro</em> em nossas vidas.</p>
 </div><p class="tip">Fundo musical (sugestão): Suave Espírito.</p></div>
 <div class="next">Depois: <b>17:40 Testemunho — Everson</b></div>`,
+vread:`
+<div class="split"><div class="you"><b>Você</b>lê Mateus 5:43–48</div><div><b>Gabriel</b>abre, faz o convite e conduz a oração</div></div>
+<div class="step"><h3>Antes</h3><ul class="m"><li>Às 17:30, durante o devocional da Irene, deixe a Bíblia aberta em Mateus 5:43.</li><li>Às 17:35, suba junto com o Gabriel.</li></ul></div>
+<div class="step"><h3>Seu sinal para começar</h3><div class="say"><p>O Gabriel vai dizer: <em>“A Vitória vai ler para nós Mateus 5, versos 43 a 48.”</em></p></div></div>
+<div class="step"><h3>Leitura (~1 min)</h3><ul class="m"><li>Leia os versos 43 a 48 devagar e com voz firme, perto do microfone.</li><li>Tema: amar os inimigos, orar pelos que nos perseguem, ser “perfeitos como o Pai celestial é perfeito”.</li></ul></div>
+<div class="step"><h3>Ao terminar</h3><p class="tip">Devolva a palavra para o Gabriel com um olhar ou um aceno. Ele faz o convite e conduz a oração em grupos.</p></div>
+<div class="next">Depois: <b>17:40 Testemunho — Everson</b> · sua próxima parte é às <b>18:00</b></div>`,
+vpray:`
+<p class="warn">10 minutos (18:00–18:10), com 2 voluntários. Combine antes quem ora por qual motivo.</p>
+<div class="step"><h3>Motivos de oração</h3><div class="say">
+<p>• Para <em>perseverarmos unânimes</em> em oração.</p>
+<p>• Para que nosso foco seja <em>Jesus e a santificação</em>.</p>
+<p>• Pelo <em>batismo do Espírito Santo</em>.</p>
+</div></div>
+<div class="next">Antes: <b>17:55 Cintia</b> · Depois: <b>18:10 Louvor especial — Leonardo</b></div>`,
 cong:`
 <div class="step"><h3>Louvor congregacional</h3>
 <p class="tip">Nesta ordem:</p><ul class="m"><li>Falar com Deus</li><li>Vem, Espírito Santo</li></ul></div>
@@ -191,39 +203,45 @@ const hymns=[
 ['Falar com Deus','19:20 · 1º'],['Vem, Espírito Santo','19:20 · 2º'],
 ['Suave Espírito','Reserva · fundo para oração'],['O Santo Espírito desceu','Reserva'],['Concede-nos o Espírito','Reserva']
 ];
+const vitems=[
+{t:'17:35',ti:'Leitura — Mateus 5:43–48',who:'Com o Gabriel (ele faz o convite)',k:'vread',v:1},
+{t:'18:00',ti:'Oração intercessora',who:'Com 2 voluntários',k:'vpray',v:1}
+];
 const min=s=>{const[h,m]=s.split(':');return h*60+ +m};
 items.forEach((x,i)=>{x.s=min(x.t);x.e=items[i+1]?min(items[i+1].t):x.s+60});
+vitems.forEach(x=>{const i=items.find(y=>y.t===x.t);x.s=i.s;x.e=i.e});
 let st={};try{st=JSON.parse(localStorage.getItem('vig')||'{}')}catch(e){}
 st.done=st.done||{};st.hy=st.hy||{};st.open=st.open||{};
 const save=()=>{try{localStorage.setItem('vig',JSON.stringify(st))}catch(e){}};
-let view=st.view||'mine';
+let view=location.hash==='#vitoria'?'vit':(st.view||'mine');
 const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
 const fmt=n=>{n=Math.round(n);return n<60?n+' min':Math.floor(n/60)+'h'+String(n%60).padStart(2,'0')};
 const list=document.getElementById('list');
 
 function render(){
   const n=nowM();
-  const show=view==='all'?items:view==='mine'?items.filter(x=>x.k):[];
+  const show=view==='all'?items:view==='mine'?items.filter(x=>x.k):view==='vit'?vitems:[];
   list.innerHTML=show.map(x=>{
     const cur=n>=x.s&&n<x.e,past=n>=x.e;
-    if(x.k){const o=st.open[x.k]??(view==='mine'),d=st.done[x.k];
-      return `<div class="mine${o?' open':''}${cur?' cur':''}${d?' done':''}" data-k="${x.k}">
-      <button class="mh" aria-expanded="${!!o}"><span class="t">${x.t}</span><span><span class="tag">${cur?'AGORA':'Sua parte'}</span><div class="ti">${x.ti}</div><div class="who">${x.who}</div></span><span class="ar">›</span></button>
+    if(x.k){const o=st.open[x.k]??(view!=='all'),d=st.done[x.k];
+      return `<div class="mine${x.v?' vit':''}${o?' open':''}${cur?' cur':''}${d?' done':''}" data-k="${x.k}">
+      <button class="mh" aria-expanded="${!!o}"><span class="t">${x.t}</span><span><span class="tag">${cur?'AGORA':x.v?'Parte da Vitória':'Sua parte'}</span><div class="ti">${x.ti}</div><div class="who">${x.who}</div></span><span class="ar">›</span></button>
       <div class="mb">${S[x.k]}<button class="donebtn">${d?'Feito ✓':'Marcar como feito'}</button></div></div>`}
     return `<div class="item${cur?' cur':''}${past?' past':''}"><span class="t">${x.t}</span><div><div class="ti">${x.ti}</div>${x.who?`<div class="who">${x.who}</div>`:''}${x.nt?`<div class="nt">${x.nt}</div>`:''}</div></div>`
   }).join('');
   document.getElementById('hymns').hidden=view!=='hy';
-  ['mine','all','hy'].forEach(v=>document.getElementById({mine:'vMine',all:'vAll',hy:'vHy'}[v]).setAttribute('aria-pressed',view===v));
+  ['mine','vit','all','hy'].forEach(v=>document.getElementById({mine:'vMine',vit:'vVit',all:'vAll',hy:'vHy'}[v]).setAttribute('aria-pressed',view===v));
   document.getElementById('hyList').innerHTML=hymns.map(([h,w],i)=>`<button class="hy${st.hy[h]?' on':''}" data-i="${h}"><span class="c">${st.hy[h]?'✓':''}</span><span class="n">${h}<small>${w}</small></span></button>`).join('');
 }
 function tick(){
   const d=new Date(),n=nowM();
   document.getElementById('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  const cur=items.find(x=>n>=x.s&&n<x.e),nx=items.find(x=>x.s>n),me=items.find(x=>x.k&&x.s>n);
+  const cur=items.find(x=>n>=x.s&&n<x.e),nx=items.find(x=>x.s>n),pool=view==='vit'?vitems:items.filter(x=>x.k),me=pool.find(x=>x.s>n),mc=pool.find(x=>n>=x.s&&n<x.e);
+  document.getElementById('meL').textContent=view==='vit'?'Vitória':'Sua vez';
   const lab=x=>x.ti+(x.who?' · '+x.who:'');
   document.getElementById('nNow').textContent=cur?lab(cur):(n<items[0].s?'Ainda não começou':'Encerrado');
   document.getElementById('nNext').textContent=nx?nx.t+' '+lab(nx)+' (em '+fmt(nx.s-n)+')':'—';
-  document.getElementById('nMe').textContent=cur&&cur.k?'É AGORA: '+cur.ti:me?me.t+' '+me.ti+' (em '+fmt(me.s-n)+')':'Suas partes acabaram';
+  document.getElementById('nMe').textContent=mc?'É AGORA: '+mc.ti:me?me.t+' '+me.ti+' (em '+fmt(me.s-n)+')':'Partes encerradas';
 }
 list.addEventListener('click',e=>{
   const m=e.target.closest('.mine');if(!m)return;const k=m.dataset.k;
@@ -232,7 +250,7 @@ list.addEventListener('click',e=>{
   save();render();
 });
 document.getElementById('hyList').addEventListener('click',e=>{const b=e.target.closest('.hy');if(!b)return;st.hy[b.dataset.i]=!st.hy[b.dataset.i];save();render()});
-[['vMine','mine'],['vAll','all'],['vHy','hy']].forEach(([id,v])=>document.getElementById(id).addEventListener('click',()=>{view=v;st.view=v;save();render();scrollTo(0,0)}));
+[['vMine','mine'],['vVit','vit'],['vAll','all'],['vHy','hy']].forEach(([id,v])=>document.getElementById(id).addEventListener('click',()=>{view=v;st.view=v;try{history.replaceState(null,'',v==='vit'?'#vitoria':location.pathname+location.search)}catch(e){}save();render();tick();scrollTo(0,0)}));
 document.getElementById('reset').addEventListener('click',()=>{st.done={};st.hy={};st.open={};save();render()});
 let lock=null;const wb=document.getElementById('wake');
 wb.addEventListener('click',async()=>{
