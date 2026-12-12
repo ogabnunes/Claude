@@ -58,6 +58,8 @@ h1{font-size:20px;margin:0;font-weight:800}
 .cue{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--acc)}
 .say{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.5}
 .say p{margin:0 0 10px}.say p:last-child{margin:0}
+.say sup{color:var(--sup);font-weight:800;margin-right:4px}
+.say b{color:var(--sup)}
 .say em{color:var(--sup);font-style:normal;font-weight:600}
 ul.m{margin:0;padding-left:20px}ul.m li{margin:4px 0}
 .tip{font-size:15px;color:var(--mut)}
@@ -105,7 +107,7 @@ h2{font-size:24px;margin:26px 0 6px}
     <button id="wake">Manter tela acesa</button>
     <button id="reset">Desmarcar tudo</button>
   </div>
-  <p class="foot">Os textos de boas-vindas e ofertório são sugestões para adaptar. O texto do convite (17:35) é o que a Irene enviou.</p>
+  <p class="foot">Os textos nas caixas são para ler em voz alta. O convite das 17:35 é o texto da Irene; os demais são sugestões para adaptar.</p>
 </main>
 
 <script>
@@ -116,28 +118,43 @@ welcome:`
 <p>Boa tarde, igreja! Que alegria ter cada um de vocês aqui. Sejam todos muito bem-vindos à nossa vigília.</p>
 <p>Hoje separamos este tempo para buscar a Deus de forma intensa: em oração, louvor, leitura da Palavra e comunhão.</p>
 <p>Nosso clamor é por <em>renovo espiritual</em> e <em>capacitação para a missão</em>, assim como os discípulos no Cenáculo, antes do Pentecostes.</p>
-<p>Convido você a deixar as preocupações de lado e entregar este momento ao Senhor. Vamos começar louvando juntos.</p>
+<p>Convido você a deixar as preocupações de lado e entregar este momento ao Senhor.</p>
 </div></div>
-<div class="step"><h3>2 · Louvor congregacional</h3>
-<p class="tip">Nesta ordem:</p><ul class="m"><li>Santo Espírito</li><li>Entrega</li><li>Renova-me</li></ul></div>
-<div class="step"><h3>3 · Oração de abertura</h3>
-<p class="tip">Ore você ou convide alguém da liderança. Pedir a presença do Espírito Santo durante toda a vigília.</p></div>
-<div class="next">Depois: <b>17:15 Ofertório</b></div>`,
+<div class="step"><h3>2 · Chamada para o louvor</h3><div class="say">
+<p>Vamos nos colocar de pé e começar louvando juntos. Cante com o coração, pedindo que o Espírito Santo esteja aqui conosco.</p>
+</div>
+<p class="tip">Nesta ordem: Santo Espírito → Entrega → Renova-me</p></div>
+<div class="step"><h3>3 · Entre os hinos (opcional)</h3><div class="say">
+<p><b>Antes de “Entrega”:</b> Agora vamos entregar a Deus tudo o que somos e tudo o que temos.</p>
+<p><b>Antes de “Renova-me”:</b> Que este seja o nosso pedido hoje: Senhor, renova o meu coração.</p>
+</div></div>
+<div class="step"><h3>4 · Oração de abertura</h3><div class="say">
+<p>Vamos orar.</p>
+<p>Pai querido, obrigado por nos reunir aqui neste sábado. Nós entregamos esta vigília em Tuas mãos.</p>
+<p>Derrama sobre nós o Teu Espírito Santo. Renova os nossos corações, une a nossa igreja em amor e nos capacita para a missão.</p>
+<p>Que cada oração, cada louvor e cada palavra desta tarde Te glorifiquem.</p>
+<p>Em nome de Jesus, amém.</p>
+</div></div>
+<div class="next">Depois: <b>17:15 Ofertório</b> (você mesmo chama)</div>`,
 offer:`
 <div class="step"><h3>Chamada para o ofertório</h3><div class="say">
-<p>Tudo o que temos vem das mãos de Deus. Neste momento, vamos devolver ao Senhor, com gratidão, nossos dízimos e ofertas, enquanto cantamos juntos <em>Tudo vem de Ti</em>.</p>
+<p>Tudo o que temos vem das mãos de Deus: a vida, a saúde, o sustento.</p>
+<p>Neste momento, vamos devolver ao Senhor, com gratidão, nossos dízimos e ofertas, enquanto cantamos juntos <em>Tudo vem de Ti</em>.</p>
+</div></div>
+<div class="step"><h3>Depois do hino — passe a palavra</h3><div class="say">
+<p>Obrigado, igreja. Agora a Claudia e a Daisy vão nos conduzir num momento de oração.</p>
 </div></div>
 <div class="next">Depois: <b>17:20 Claudia e Daisy</b> — oração silenciosa</div>`,
 pray:`
 <p class="warn">Só 5 minutos (17:35–17:40).</p>
 <div class="split"><div><b>Vitória</b>lê Mateus 5:43–48</div><div class="you"><b>Você</b>abre, faz o convite e conduz a oração</div></div>
 <p class="tip">Ritmo: abertura ~15 s · leitura ~1 min · convite ~1 min · oração em grupos ~3 min.</p>
-<div class="step"><h3>1 · Você abre (curto)</h3><div class="say">
+<div class="step"><h3>1 · Você abre</h3><div class="say">
 <p>Agora vamos viver um momento de oração intercessora. A Vitória vai ler para nós <em>Mateus 5, versos 43 a 48</em>.</p>
 </div></div>
-<div class="step"><h3>2 · Vitória lê Mateus 5:43–48 (~1 min)</h3>
-<p class="tip">Fique ao lado dela. Detalhes na aba <b>Vitória</b>.</p>
-<p class="cue">Seu sinal: quando ela terminar o verso 48, você entra com o convite.</p></div>
+<div class="step"><h3>2 · Vitória lê (~1 min)</h3>
+<p class="tip">O texto completo está na aba <b>Vitória</b>.</p>
+<p class="cue">Seu sinal: “…como é perfeito o vosso Pai, que está nos céus.” Aí você entra.</p></div>
 <div class="step"><h3>3 · Você: convite</h3><div class="say">
 <p>A igreja deve funcionar do mesmo modo que nos momentos prévios ao Pentecostes.</p>
 <p>Numa ocasião de desarmonia e ciúme mesquinho entre os discípulos, Jesus lhes deu mais um mandamento: <em>“Assim como Eu vos amei, que também vos ameis uns aos outros… nisto conhecerão todos que sois meus discípulos: se tiverdes amor uns aos outros”</em> (Jo 13:34, 35).</p>
@@ -145,31 +162,73 @@ pray:`
 <p>Isso revela que somos filhos e filhas do Pai celestial.</p>
 <p>A experiência de passar tempo juntos no Cenáculo permitiu que os primeiros discípulos descobrissem em que consistia o amor genuíno.</p>
 </div></div>
-<div class="step"><h3>4 · Você: oração em grupos — diga os motivos</h3><div class="say">
-<p>Formem pequenos grupos. Vamos orar:</p>
+<div class="step"><h3>4 · Você: oração em grupos</h3><div class="say">
+<p>Vamos formar pequenos grupos de três ou quatro pessoas, com quem estiver perto de você.</p>
+<p>Vamos orar:</p>
 <p>• Para que haja <em>mais amor e união</em> entre nós.</p>
 <p>• Para que possamos nos unir em <em>profunda comunhão cristã</em>.</p>
 <p>• Para que haja um <em>reavivamento verdadeiro</em> em nossas vidas.</p>
+<p>Podem começar.</p>
 </div><p class="tip">Fundo musical (sugestão): Suave Espírito.</p></div>
+<div class="step"><h3>5 · Encerrar (~17:39)</h3><div class="say">
+<p>Vamos concluir as orações nos grupos.</p>
+<p>Senhor, ouve o clamor da Tua igreja. Enche-nos do Teu amor, para que todos saibam que somos Teus discípulos. Em nome de Jesus, amém.</p>
+<p>Agora o Everson vai compartilhar conosco o seu testemunho.</p>
+</div></div>
 <div class="next">Depois: <b>17:40 Testemunho — Everson</b></div>`,
 vread:`
 <div class="split"><div class="you"><b>Você</b>lê Mateus 5:43–48</div><div><b>Gabriel</b>abre, faz o convite e conduz a oração</div></div>
-<div class="step"><h3>Antes</h3><ul class="m"><li>Às 17:30, durante o devocional da Irene, deixe a Bíblia aberta em Mateus 5:43.</li><li>Às 17:35, suba junto com o Gabriel.</li></ul></div>
-<div class="step"><h3>Seu sinal para começar</h3><div class="say"><p>O Gabriel vai dizer: <em>“A Vitória vai ler para nós Mateus 5, versos 43 a 48.”</em></p></div></div>
-<div class="step"><h3>Leitura (~1 min)</h3><ul class="m"><li>Leia os versos 43 a 48 devagar e com voz firme, perto do microfone.</li><li>Tema: amar os inimigos, orar pelos que nos perseguem, ser “perfeitos como o Pai celestial é perfeito”.</li></ul></div>
-<div class="step"><h3>Ao terminar</h3><p class="tip">Devolva a palavra para o Gabriel com um olhar ou um aceno. Ele faz o convite e conduz a oração em grupos.</p></div>
+<div class="step"><h3>Antes</h3><ul class="m"><li>Durante o devocional da Irene (17:30), deixe a Bíblia aberta em Mateus 5:43.</li><li>Às 17:35, suba junto com o Gabriel.</li></ul></div>
+<div class="step"><h3>Seu sinal para começar</h3><p class="tip">O Gabriel diz: “A Vitória vai ler para nós Mateus 5, versos 43 a 48.”</p></div>
+<div class="step"><h3>1 · Fale</h3><div class="say">
+<p>Mateus, capítulo 5, a partir do verso 43.</p>
+</div></div>
+<div class="step"><h3>2 · Leia (devagar, perto do microfone)</h3><div class="say">
+<p><sup>43</sup> Ouvistes que foi dito: Amarás o teu próximo e aborrecerás o teu inimigo.</p>
+<p><sup>44</sup> Eu, porém, vos digo: Amai a vossos inimigos, bendizei os que vos maldizem, fazei bem aos que vos odeiam e orai pelos que vos maltratam e vos perseguem,</p>
+<p><sup>45</sup> para que sejais filhos do Pai que está nos céus; porque faz que o seu sol se levante sobre maus e bons e a chuva desça sobre justos e injustos.</p>
+<p><sup>46</sup> Pois, se amardes os que vos amam, que galardão tereis? Não fazem os publicanos também o mesmo?</p>
+<p><sup>47</sup> E, se saudardes unicamente os vossos irmãos, que fazeis de mais? Não fazem os publicanos também assim?</p>
+<p><sup>48</sup> Sede vós, pois, perfeitos, como é perfeito o vosso Pai, que está nos céus.</p>
+</div><p class="tip">Versão Almeida Revista e Corrigida. Se a sua Bíblia for outra versão, leia por ela.</p></div>
+<div class="step"><h3>3 · Ao terminar</h3><div class="say">
+<p>Palavra do Senhor.</p>
+</div><p class="tip">Depois, devolva a palavra para o Gabriel com um aceno. Ele faz o convite e conduz a oração em grupos.</p></div>
 <div class="next">Depois: <b>17:40 Testemunho — Everson</b> · sua próxima parte é às <b>18:00</b></div>`,
 vpray:`
-<p class="warn">10 minutos (18:00–18:10), com 2 voluntários. Combine antes quem ora por qual motivo.</p>
-<div class="step"><h3>Motivos de oração</h3><div class="say">
+<p class="warn">10 minutos (18:00–18:10), com 2 voluntários. Combine antes: voluntário 1 ora pelo 1º motivo, voluntário 2 pelo 2º, e você encerra com o 3º.</p>
+<p class="tip">Ritmo: abertura ~2 min · oração da igreja ~4 min · orações dos voluntários e sua ~4 min.</p>
+<div class="step"><h3>1 · Abertura</h3><div class="say">
+<p>Os discípulos, antes do Pentecostes, ficaram juntos no Cenáculo. A Bíblia diz em Atos 1:14:</p>
+<p><em>“Todos estes perseveravam unanimemente em oração e súplicas.”</em></p>
+<p>Eles não desistiram de orar, e oravam juntos, com um só coração. É isso que queremos viver agora.</p>
+</div></div>
+<div class="step"><h3>2 · Motivos — convide a igreja</h3><div class="say">
+<p>Vamos orar, cada um no seu lugar, por estes motivos:</p>
 <p>• Para <em>perseverarmos unânimes</em> em oração.</p>
 <p>• Para que nosso foco seja <em>Jesus e a santificação</em>.</p>
-<p>• Pelo <em>batismo do Espírito Santo</em>.</p>
+<p>• Pelo <em>batismo do Espírito Santo</em> em nossas vidas.</p>
+<p>Depois de alguns minutos, eu e mais dois irmãos vamos encerrar orando em voz alta.</p>
+</div></div>
+<div class="step"><h3>3 · Chamar os voluntários (~18:06)</h3><div class="say">
+<p>Agora vamos concluir. O irmão (nome) vai orar para que perseveremos unidos em oração, e o irmão (nome) para que nosso foco seja Jesus e a santificação.</p>
+</div></div>
+<div class="step"><h3>4 · Sua oração final</h3><div class="say">
+<p>Pai, nós Te pedimos o batismo do Teu Espírito Santo. Assim como fizeste no Pentecostes, enche a Tua igreja, nos santifica e nos usa para a Tua glória. Em nome de Jesus, amém.</p>
+<p>Agora o Leonardo vai nos abençoar com um louvor especial.</p>
 </div></div>
 <div class="next">Antes: <b>17:55 Cintia</b> · Depois: <b>18:10 Louvor especial — Leonardo</b></div>`,
 cong:`
-<div class="step"><h3>Louvor congregacional</h3>
-<p class="tip">Nesta ordem:</p><ul class="m"><li>Falar com Deus</li><li>Vem, Espírito Santo</li></ul></div>
+<div class="step"><h3>1 · Chamada para o louvor</h3><div class="say">
+<p>Igreja, vamos nos colocar de pé e louvar juntos mais uma vez.</p>
+<p>Passamos esta tarde falando com Deus. Agora vamos cantar sobre isso: <em>Falar com Deus</em>.</p>
+</div></div>
+<div class="step"><h3>2 · Antes de “Vem, Espírito Santo”</h3><div class="say">
+<p>Este foi o nosso clamor durante toda a vigília. Vamos cantar como uma oração: <em>Vem, Espírito Santo</em>.</p>
+</div></div>
+<div class="step"><h3>3 · Ao terminar — passe para o culto de pôr do sol</h3><div class="say">
+<p>Amém. O sábado está chegando ao fim, e vamos agradecer a Deus por ele no nosso culto de pôr do sol.</p>
+</div><p class="tip">Confirme antes com a Irene quem conduz o pôr do sol, para chamar a pessoa pelo nome.</p></div>
 <div class="next">Depois: <b>19:25 Culto de pôr do sol</b> · 19:30 Pr. Messias</div>`
 };
 const items=[
