@@ -48,6 +48,14 @@ h1{font-size:20px;margin:0;font-weight:800}
 .tag{display:inline-block;background:var(--acc);color:#1c1220;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px;margin-bottom:4px}
 .step{border-top:1px solid var(--line);padding:12px 0}
 .step h3{margin:0 0 6px;font-size:14px;color:var(--sup);font-weight:800}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.split div{border-radius:12px;padding:10px 12px;font-size:15px;background:var(--pan2);border:2px solid var(--sup)}
+.split .you{border-color:var(--acc)}
+.split b{display:block;font-size:17px}
+.her{border:2px solid var(--sup);border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--pan2)}
+.her h3{margin:6px 0;font-size:17px;color:var(--ink);font-weight:800}
+.tag2{display:inline-block;background:var(--sup);color:#1c1220;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px}
+.cue{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--acc)}
 .say{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.5}
 .say p{margin:0 0 10px}.say p:last-child{margin:0}
 .say em{color:var(--sup);font-style:normal;font-weight:600}
@@ -120,18 +128,27 @@ offer:`
 </div></div>
 <div class="next">Depois: <b>17:20 Claudia e Daisy</b> — oração silenciosa</div>`,
 pray:`
-<p class="warn">Só 5 minutos (17:35–17:40). Combine antes com a Vitória quem lê e quem faz o convite.</p>
-<p class="tip">Ritmo: leitura ~1 min · convite ~1 min · oração em grupos ~3 min.</p>
-<div class="step"><h3>1 · Leitura — Mateus 5:43–48</h3>
-<p class="tip">Deixe a Bíblia aberta antes. Tema: amar os inimigos, orar pelos que nos perseguem, ser “perfeitos como o Pai celestial”.</p></div>
-<div class="step"><h3>2 · Convite</h3><div class="say">
+<p class="warn">Só 5 minutos (17:35–17:40).</p>
+<div class="split"><div><b>Vitória</b>lê Mateus 5:43–48</div><div class="you"><b>Você</b>abre, faz o convite e conduz a oração</div></div>
+<p class="tip">Ritmo: abertura ~15 s · leitura ~1 min · convite ~1 min · oração em grupos ~3 min.</p>
+<div class="step"><h3>1 · Você abre (curto)</h3><div class="say">
+<p>Agora vamos viver um momento de oração intercessora. A Vitória vai ler para nós <em>Mateus 5, versos 43 a 48</em>.</p>
+</div></div>
+<div class="her"><span class="tag2">Parte da Vitória</span>
+<h3>2 · Leitura — Mateus 5:43–48 (~1 min)</h3>
+<ul class="m"><li>Subir junto com você às 17:35, já com a Bíblia aberta em Mateus 5:43.</li>
+<li>Ler os versos 43 a 48 devagar e com voz firme, perto do microfone.</li>
+<li>Tema do texto: amar os inimigos, orar pelos que nos perseguem, ser “perfeitos como o Pai celestial é perfeito”.</li>
+<li>Ao terminar, devolver a palavra para você com um olhar ou um aceno.</li></ul>
+<p class="cue">Seu sinal: quando ela terminar o verso 48, você entra com o convite.</p></div>
+<div class="step"><h3>3 · Você: convite</h3><div class="say">
 <p>A igreja deve funcionar do mesmo modo que nos momentos prévios ao Pentecostes.</p>
 <p>Numa ocasião de desarmonia e ciúme mesquinho entre os discípulos, Jesus lhes deu mais um mandamento: <em>“Assim como Eu vos amei, que também vos ameis uns aos outros… nisto conhecerão todos que sois meus discípulos: se tiverdes amor uns aos outros”</em> (Jo 13:34, 35).</p>
 <p>Todo mundo sabe que você ama aqueles que também o amam; isso é da natureza humana. Mas, quando você ama os que não são amáveis, quando se importa com quem se esqueceu de você, quando perdoa a quem o magoa ou ignora, você reflete a natureza do amor divino.</p>
 <p>Isso revela que somos filhos e filhas do Pai celestial.</p>
 <p>A experiência de passar tempo juntos no Cenáculo permitiu que os primeiros discípulos descobrissem em que consistia o amor genuíno.</p>
 </div></div>
-<div class="step"><h3>3 · Oração em grupos — diga os motivos</h3><div class="say">
+<div class="step"><h3>4 · Você: oração em grupos — diga os motivos</h3><div class="say">
 <p>Formem pequenos grupos. Vamos orar:</p>
 <p>• Para que haja <em>mais amor e união</em> entre nós.</p>
 <p>• Para que possamos nos unir em <em>profunda comunhão cristã</em>.</p>
@@ -149,7 +166,7 @@ const items=[
 {t:'17:15',ti:'Ofertório — Tudo vem de Ti',who:'Você / louvor',k:'offer'},
 {t:'17:20',ti:'Oração intercessora silenciosa',who:'Claudia e Daisy',nt:'Derramamento do Espírito Santo'},
 {t:'17:30',ti:'Devocional',who:'Irene'},
-{t:'17:35',ti:'Oração intercessora em grupos',who:'Você e Vitória',k:'pray'},
+{t:'17:35',ti:'Oração intercessora em grupos',who:'Vitória lê · você faz o convite',k:'pray'},
 {t:'17:40',ti:'Testemunho',who:'Everson'},
 {t:'17:50',ti:'Louvor especial',who:'Wilian'},
 {t:'17:55',ti:'Leitura, reflexão e oração em duplas',who:'Cintia'},
