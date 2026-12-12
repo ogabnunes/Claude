@@ -110,7 +110,7 @@ welcome:`
 <p>Convido você a deixar as preocupações de lado e entregar este momento ao Senhor. Vamos começar louvando juntos.</p>
 </div></div>
 <div class="step"><h3>2 · Louvor congregacional</h3>
-<p class="tip">Sugestões para abrir:</p><ul class="m"><li>Entrega</li><li>Santo Espírito</li><li>Vem, Espírito Santo</li></ul></div>
+<p class="tip">Nesta ordem:</p><ul class="m"><li>Santo Espírito</li><li>Entrega</li><li>Renova-me</li></ul></div>
 <div class="step"><h3>3 · Oração de abertura</h3>
 <p class="tip">Ore você ou convide alguém da liderança. Pedir a presença do Espírito Santo durante toda a vigília.</p></div>
 <div class="next">Depois: <b>17:15 Ofertório</b></div>`,
@@ -136,11 +136,11 @@ pray:`
 <p>• Para que haja <em>mais amor e união</em> entre nós.</p>
 <p>• Para que possamos nos unir em <em>profunda comunhão cristã</em>.</p>
 <p>• Para que haja um <em>reavivamento verdadeiro</em> em nossas vidas.</p>
-</div><p class="tip">Fundo musical: Suave Espírito ou Falar com Deus.</p></div>
+</div><p class="tip">Fundo musical (sugestão): Suave Espírito.</p></div>
 <div class="next">Depois: <b>17:40 Testemunho — Everson</b></div>`,
 cong:`
 <div class="step"><h3>Louvor congregacional</h3>
-<p class="tip">Sugestões para o fim da vigília:</p><ul class="m"><li>Concede-nos o Espírito</li><li>O Santo Espírito desceu</li><li>Renova-me</li></ul></div>
+<p class="tip">Nesta ordem:</p><ul class="m"><li>Falar com Deus</li><li>Vem, Espírito Santo</li></ul></div>
 <p class="warn">Atenção: no esboço o “Culto de pôr do sol” aparece como 18:25 depois das 19:20. Provavelmente é 19:25 — confirme com a Irene.</p>
 <div class="next">Depois: <b>19:25 Culto de pôr do sol</b> · 19:30 Pr. Messias</div>`
 };
@@ -170,9 +170,10 @@ const items=[
 {t:'20:00',ti:'Confraternização'}
 ];
 const hymns=[
-['Entrega','Abertura'],['Santo Espírito','Abertura'],['Vem, Espírito Santo','Abertura'],
-['Tudo vem de Ti','Ofertório 17:15'],['Suave Espírito','Fundo para oração'],['Falar com Deus','Fundo para oração'],
-['O Santo Espírito desceu','Encerramento'],['Concede-nos o Espírito','Encerramento'],['Renova-me','Encerramento']
+['Santo Espírito','17:00 · 1º'],['Entrega','17:00 · 2º'],['Renova-me','17:00 · 3º'],
+['Tudo vem de Ti','17:15 · Ofertório'],
+['Falar com Deus','19:20 · 1º'],['Vem, Espírito Santo','19:20 · 2º'],
+['Suave Espírito','Reserva · fundo para oração'],['O Santo Espírito desceu','Reserva'],['Concede-nos o Espírito','Reserva']
 ];
 const min=s=>{const[h,m]=s.split(':');return h*60+ +m};
 items.forEach((x,i)=>{x.s=min(x.t);x.e=items[i+1]?min(items[i+1].t):x.s+60});
@@ -197,7 +198,7 @@ function render(){
   }).join('');
   document.getElementById('hymns').hidden=view!=='hy';
   ['mine','all','hy'].forEach(v=>document.getElementById({mine:'vMine',all:'vAll',hy:'vHy'}[v]).setAttribute('aria-pressed',view===v));
-  document.getElementById('hyList').innerHTML=hymns.map(([h,w],i)=>`<button class="hy${st.hy[i]?' on':''}" data-i="${i}"><span class="c">${st.hy[i]?'✓':''}</span><span class="n">${h}<small>${w}</small></span></button>`).join('');
+  document.getElementById('hyList').innerHTML=hymns.map(([h,w],i)=>`<button class="hy${st.hy[h]?' on':''}" data-i="${h}"><span class="c">${st.hy[h]?'✓':''}</span><span class="n">${h}<small>${w}</small></span></button>`).join('');
 }
 function tick(){
   const d=new Date(),n=nowM();
