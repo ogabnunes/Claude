@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigília — meu roteiro</title>
+<meta name="claude:search" content="Roteiro de bolso para conduzir uma vigília de oração na igreja pelo celular. Mostra o cronograma com relógio ao vivo, o que está acontecendo agora e o que vem a seguir, as partes da pessoa em destaque com textos prontos para ler, e a lista de hinos. Parecido com um ordem de culto ou run sheet de palco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c1220;--pan:#2a1b30;--pan2:#36233d;--ink:#f6eef3;--mut:#bfaec4;--acc:#ff8a5c;--sup:#c9b6e4;--line:#4a3352}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 12px}
+.top{max-width:720px;margin:0 auto}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font-size:20px;margin:0;font-weight:800}
+#clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.now{margin-top:8px;display:grid;gap:6px}
+.now div{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.now b{flex:none;width:76px;font-size:13px;color:var(--mut);font-weight:600}
+.now span{font-weight:600}
+.now .me span{color:var(--acc)}
+.seg{display:flex;gap:6px;margin-top:10px}
+.seg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--pan);border-radius:12px;font-size:15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--acc);color:#1c1220;border-color:var(--acc)}
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .t{flex:none;width:58px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--sup)}
+.item .ti{font-weight:600}
+.item .who{color:var(--mut);font-size:15px}
+.item .nt{font-size:14px;color:var(--mut);margin-top:4px}
+.item.past{opacity:.45}
+.item.cur{background:var(--pan2);margin:0 -16px;padding:14px 16px;border-left:5px solid var(--sup)}
+.mine{background:var(--pan);border:2px solid var(--acc);border-radius:18px;margin:14px 0;overflow:hidden}
+.mine.cur{box-shadow:0 0 0 4px rgba(255,138,92,.35)}
+.mine.done{opacity:.55}
+.mh{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;padding:16px;align-items:flex-start}
+.mh .t{flex:none;width:58px;font-weight:800;font-size:20px;color:var(--acc);font-variant-numeric:tabular-nums}
+.mh .ti{font-weight:800;font-size:19px;line-height:1.25}
+.mh .who{color:var(--mut);font-size:15px}
+.mh .ar{margin-left:auto;flex:none;font-size:22px;color:var(--acc);transition:transform .2s}
+.mine.open .ar{transform:rotate(90deg)}
+.mb{display:none;padding:0 16px 16px}
+.mine.open .mb{display:block}
+.tag{display:inline-block;background:var(--acc);color:#1c1220;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.step{border-top:1px solid var(--line);padding:12px 0}
+.step h3{margin:0 0 6px;font-size:14px;color:var(--sup);font-weight:800}
+.say{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.5}
+.say p{margin:0 0 10px}.say p:last-child{margin:0}
+.say em{color:var(--sup);font-style:normal;font-weight:600}
+ul.m{margin:0;padding-left:20px}ul.m li{margin:4px 0}
+.tip{font-size:15px;color:var(--mut)}
+.warn{font-size:15px;color:var(--acc);font-weight:600}
+.next{font-size:15px;background:var(--pan2);border-radius:10px;padding:8px 12px;margin-top:10px}
+.donebtn{width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:1px solid var(--acc);background:none;color:var(--acc);font-weight:800}
+.mine.done .donebtn{background:var(--acc);color:#1c1220}
+h2{font-size:24px;margin:26px 0 6px}
+.hy{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+.hy .c{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--sup);display:grid;place-items:center;font-weight:800;color:#1c1220}
+.hy.on .c{background:var(--sup)}
+.hy.on .n{text-decoration:line-through;color:var(--mut)}
+.hy .n{font-weight:600}
+.hy small{display:block;color:var(--mut);font-size:14px;font-weight:400;text-decoration:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tools button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--pan);padding:0 14px;font-size:15px}
+.foot{font-size:14px;color:var(--mut);margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="row"><h1>Vigília · sábado</h1><div id="clock">--:--</div></div>
+  <div class="now">
+    <div><b>Agora</b><span id="nNow">—</span></div>
+    <div><b>Próximo</b><span id="nNext">—</span></div>
+    <div class="me"><b>Sua vez</b><span id="nMe">—</span></div>
+  </div>
+  <div class="seg" role="group" aria-label="Visualização">
+    <button id="vMine" aria-pressed="true">Minhas partes</button>
+    <button id="vAll" aria-pressed="false">Tudo</button>
+    <button id="vHy" aria-pressed="false">Hinos</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div id="list"></div>
+  <section id="hymns" hidden>
+    <h2>Hinos</h2>
+    <p class="tip">Toque para marcar o que já foi cantado.</p>
+    <div id="hyList"></div>
+  </section>
+  <div class="tools">
+    <button id="wake">Manter tela acesa</button>
+    <button id="reset">Desmarcar tudo</button>
+  </div>
+  <p class="foot">Os textos de boas-vindas e ofertório são sugestões para adaptar. O texto do convite (17:35) é o que a Irene enviou.</p>
+</main>
+
+<script>
+{
+const S={
+welcome:`
+<div class="step"><h3>1 · Boas-vindas (fale com calma)</h3><div class="say">
+<p>Boa tarde, igreja! Que alegria ter cada um de vocês aqui. Sejam todos muito bem-vindos à nossa vigília.</p>
+<p>Hoje separamos este tempo para buscar a Deus de forma intensa: em oração, louvor, leitura da Palavra e comunhão.</p>
+<p>Nosso clamor é por <em>renovo espiritual</em> e <em>capacitação para a missão</em>, assim como os discípulos no Cenáculo, antes do Pentecostes.</p>
+<p>Convido você a deixar as preocupações de lado e entregar este momento ao Senhor. Vamos começar louvando juntos.</p>
+</div></div>
+<div class="step"><h3>2 · Louvor congregacional</h3>
+<p class="tip">Sugestões para abrir:</p><ul class="m"><li>Entrega</li><li>Santo Espírito</li><li>Vem, Espírito Santo</li></ul></div>
+<div class="step"><h3>3 · Oração de abertura</h3>
+<p class="tip">Ore você ou convide alguém da liderança. Pedir a presença do Espírito Santo durante toda a vigília.</p></div>
+<div class="next">Depois: <b>17:15 Ofertório</b></div>`,
+offer:`
+<div class="step"><h3>Chamada para o ofertório</h3><div class="say">
+<p>Tudo o que temos vem das mãos de Deus. Neste momento, vamos devolver ao Senhor, com gratidão, nossos dízimos e ofertas, enquanto cantamos juntos <em>Tudo vem de Ti</em>.</p>
+</div></div>
+<div class="next">Depois: <b>17:20 Claudia e Daisy</b> — oração silenciosa</div>`,
+pray:`
+<p class="warn">Só 5 minutos (17:35–17:40). Combine antes com a Vitória quem lê e quem faz o convite.</p>
+<p class="tip">Ritmo: leitura ~1 min · convite ~1 min · oração em grupos ~3 min.</p>
+<div class="step"><h3>1 · Leitura — Mateus 5:43–48</h3>
+<p class="tip">Deixe a Bíblia aberta antes. Tema: amar os inimigos, orar pelos que nos perseguem, ser “perfeitos como o Pai celestial”.</p></div>
+<div class="step"><h3>2 · Convite</h3><div class="say">
+<p>A igreja deve funcionar do mesmo modo que nos momentos prévios ao Pentecostes.</p>
+<p>Numa ocasião de desarmonia e ciúme mesquinho entre os discípulos, Jesus lhes deu mais um mandamento: <em>“Assim como Eu vos amei, que também vos ameis uns aos outros… nisto conhecerão todos que sois meus discípulos: se tiverdes amor uns aos outros”</em> (Jo 13:34, 35).</p>
+<p>Todo mundo sabe que você ama aqueles que também o amam; isso é da natureza humana. Mas, quando você ama os que não são amáveis, quando se importa com quem se esqueceu de você, quando perdoa a quem o magoa ou ignora, você reflete a natureza do amor divino.</p>
+<p>Isso revela que somos filhos e filhas do Pai celestial.</p>
+<p>A experiência de passar tempo juntos no Cenáculo permitiu que os primeiros discípulos descobrissem em que consistia o amor genuíno.</p>
+</div></div>
+<div class="step"><h3>3 · Oração em grupos — diga os motivos</h3><div class="say">
+<p>Formem pequenos grupos. Vamos orar:</p>
+<p>• Para que haja <em>mais amor e união</em> entre nós.</p>
+<p>• Para que possamos nos unir em <em>profunda comunhão cristã</em>.</p>
+<p>• Para que haja um <em>reavivamento verdadeiro</em> em nossas vidas.</p>
+</div><p class="tip">Fundo musical: Suave Espírito ou Falar com Deus.</p></div>
+<div class="next">Depois: <b>17:40 Testemunho — Everson</b></div>`,
+cong:`
+<div class="step"><h3>Louvor congregacional</h3>
+<p class="tip">Sugestões para o fim da vigília:</p><ul class="m"><li>Concede-nos o Espírito</li><li>O Santo Espírito desceu</li><li>Renova-me</li></ul></div>
+<p class="warn">Atenção: no esboço o “Culto de pôr do sol” aparece como 18:25 depois das 19:20. Provavelmente é 19:25 — confirme com a Irene.</p>
+<div class="next">Depois: <b>19:25 Culto de pôr do sol</b> · 19:30 Pr. Messias</div>`
+};
+const items=[
+{t:'16:30',ti:'Chegada da liderança'},
+{t:'17:00',ti:'Boas-vindas, louvor e oração',who:'Você + recepção e ministério de louvor',k:'welcome'},
+{t:'17:15',ti:'Ofertório — Tudo vem de Ti',who:'Você / louvor',k:'offer'},
+{t:'17:20',ti:'Oração intercessora silenciosa',who:'Claudia e Daisy',nt:'Derramamento do Espírito Santo'},
+{t:'17:30',ti:'Devocional',who:'Irene'},
+{t:'17:35',ti:'Oração intercessora em grupos',who:'Você e Vitória',k:'pray'},
+{t:'17:40',ti:'Testemunho',who:'Everson'},
+{t:'17:50',ti:'Louvor especial',who:'Wilian'},
+{t:'17:55',ti:'Leitura, reflexão e oração em duplas',who:'Cintia'},
+{t:'18:00',ti:'Oração intercessora',who:'Vitória + 2 voluntários',nt:'Perseverar unânimes · foco em Jesus e santificação · batismo do Espírito Santo'},
+{t:'18:10',ti:'Louvor especial',who:'Leonardo'},
+{t:'18:15',ti:'Reflexão sobre o poder da oração',who:'Maique'},
+{t:'18:20',ti:'Louvor',who:'Wilian'},
+{t:'18:25',ti:'Oração intercessora',who:'Luisa',nt:'Reavivamento e reforma espiritual'},
+{t:'18:30',ti:'Sorteio / dinâmica'},
+{t:'18:35',ti:'Louvor especial',who:'Leonardo'},
+{t:'18:40',ti:'Testemunho',who:'Omar'},
+{t:'18:50',ti:'Sorteio / dinâmica'},
+{t:'19:00',ti:'Mensagem especial'},
+{t:'19:20',ti:'Louvor congregacional',who:'Você',k:'cong'},
+{t:'19:25',ti:'Culto de pôr do sol',nt:'No esboço: “18:25” — confirmar'},
+{t:'19:30',ti:'Mensagem de encerramento',who:'Pr. Messias'},
+{t:'20:00',ti:'Confraternização'}
+];
+const hymns=[
+['Entrega','Abertura'],['Santo Espírito','Abertura'],['Vem, Espírito Santo','Abertura'],
+['Tudo vem de Ti','Ofertório 17:15'],['Suave Espírito','Fundo para oração'],['Falar com Deus','Fundo para oração'],
+['O Santo Espírito desceu','Encerramento'],['Concede-nos o Espírito','Encerramento'],['Renova-me','Encerramento']
+];
+const min=s=>{const[h,m]=s.split(':');return h*60+ +m};
+items.forEach((x,i)=>{x.s=min(x.t);x.e=items[i+1]?min(items[i+1].t):x.s+60});
+let st={};try{st=JSON.parse(localStorage.getItem('vig')||'{}')}catch(e){}
+st.done=st.done||{};st.hy=st.hy||{};st.open=st.open||{};
+const save=()=>{try{localStorage.setItem('vig',JSON.stringify(st))}catch(e){}};
+let view=st.view||'mine';
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+const fmt=n=>{n=Math.round(n);return n<60?n+' min':Math.floor(n/60)+'h'+String(n%60).padStart(2,'0')};
+const list=document.getElementById('list');
+
+function render(){
+  const n=nowM();
+  const show=view==='all'?items:view==='mine'?items.filter(x=>x.k):[];
+  list.innerHTML=show.map(x=>{
+    const cur=n>=x.s&&n<x.e,past=n>=x.e;
+    if(x.k){const o=st.open[x.k]??(view==='mine'),d=st.done[x.k];
+      return `<div class="mine${o?' open':''}${cur?' cur':''}${d?' done':''}" data-k="${x.k}">
+      <button class="mh" aria-expanded="${!!o}"><span class="t">${x.t}</span><span><span class="tag">${cur?'AGORA':'Sua parte'}</span><div class="ti">${x.ti}</div><div class="who">${x.who}</div></span><span class="ar">›</span></button>
+      <div class="mb">${S[x.k]}<button class="donebtn">${d?'Feito ✓':'Marcar como feito'}</button></div></div>`}
+    return `<div class="item${cur?' cur':''}${past?' past':''}"><span class="t">${x.t}</span><div><div class="ti">${x.ti}</div>${x.who?`<div class="who">${x.who}</div>`:''}${x.nt?`<div class="nt">${x.nt}</div>`:''}</div></div>`
+  }).join('');
+  document.getElementById('hymns').hidden=view!=='hy';
+  ['mine','all','hy'].forEach(v=>document.getElementById({mine:'vMine',all:'vAll',hy:'vHy'}[v]).setAttribute('aria-pressed',view===v));
+  document.getElementById('hyList').innerHTML=hymns.map(([h,w],i)=>`<button class="hy${st.hy[i]?' on':''}" data-i="${i}"><span class="c">${st.hy[i]?'✓':''}</span><span class="n">${h}<small>${w}</small></span></button>`).join('');
+}
+function tick(){
+  const d=new Date(),n=nowM();
+  document.getElementById('clock').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  const cur=items.find(x=>n>=x.s&&n<x.e),nx=items.find(x=>x.s>n),me=items.find(x=>x.k&&x.s>n);
+  const lab=x=>x.ti+(x.who?' · '+x.who:'');
+  document.getElementById('nNow').textContent=cur?lab(cur):(n<items[0].s?'Ainda não começou':'Encerrado');
+  document.getElementById('nNext').textContent=nx?nx.t+' '+lab(nx)+' (em '+fmt(nx.s-n)+')':'—';
+  document.getElementById('nMe').textContent=cur&&cur.k?'É AGORA: '+cur.ti:me?me.t+' '+me.ti+' (em '+fmt(me.s-n)+')':'Suas partes acabaram';
+}
+list.addEventListener('click',e=>{
+  const m=e.target.closest('.mine');if(!m)return;const k=m.dataset.k;
+  if(e.target.closest('.donebtn')){st.done[k]=!st.done[k];if(st.done[k])st.open[k]=false}
+  else if(e.target.closest('.mh')){st.open[k]=!m.classList.contains('open')}else return;
+  save();render();
+});
+document.getElementById('hyList').addEventListener('click',e=>{const b=e.target.closest('.hy');if(!b)return;st.hy[b.dataset.i]=!st.hy[b.dataset.i];save();render()});
+[['vMine','mine'],['vAll','all'],['vHy','hy']].forEach(([id,v])=>document.getElementById(id).addEventListener('click',()=>{view=v;st.view=v;save();render();scrollTo(0,0)}));
+document.getElementById('reset').addEventListener('click',()=>{st.done={};st.hy={};st.open={};save();render()});
+let lock=null;const wb=document.getElementById('wake');
+wb.addEventListener('click',async()=>{
+  try{if(lock){await lock.release();lock=null;wb.textContent='Manter tela acesa';return}
+    lock=await navigator.wakeLock.request('screen');wb.textContent='Tela acesa ✓ (toque para desligar)';
+    lock.addEventListener('release',()=>{lock=null;wb.textContent='Manter tela acesa'})}
+  catch(err){wb.textContent='Não disponível aqui — aumente o tempo de bloqueio do celular'}
+});
+let lastCur='';
+setInterval(()=>{tick();const n=nowM(),c=(items.find(x=>n>=x.s&&n<x.e)||{}).t||'';if(c!==lastCur){lastCur=c;render()}},1000);
+tick();render();
+}
+</script>
+</body>
+</html>
